@@ -1,0 +1,28 @@
+project_id = "ivavqvktexwwohhpspge"
+organization_id = "default"
+
+[project]
+api_url = "https://ivavqvktexwwohhpspge.supabase.co"
+reference_id = "ivavqvktexwwohhpspge"
+
+[db]
+port = 54322
+shadow_port = 65432
+major_version = 15
+schema_format = "sql"
+schemas = ["public", "storage"]
+migrations_dir = "supabase/migrations"
+seed_file = "supabase/seeds/seed_data.sql"
+
+[studio]
+port = 54323
+
+[api]
+port = 54321
+schemas = ["public"]
+
+[functions]
+router_port = 54324
+
+[local]
+dev_env_file = "../.env"

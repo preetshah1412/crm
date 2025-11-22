@@ -1,23 +1,41 @@
-# Sales CRM UI (Dashboard)
+# Tile CRM
 
-This is a minimal React + Vite scaffold implementing the dark dashboard UI based on the provided design.
+Modern tile company CRM built with Vite + React + TypeScript, TailwindCSS, React Router, React Query, Zustand, and Supabase.
 
-Quick start (PowerShell on Windows):
+## Getting started
 
-```powershell
-cd e:\crm
+```bash
 npm install
 npm run dev
+# open http://localhost:5173
+
+# production check
+npm run check:build
+
+# tests
+npm run test
 ```
 
-Open the URL shown by Vite (usually `http://localhost:5173`).
+Make sure `.env` contains `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Supabase CLI quick links:
 
-What's included:
-- `src/components/Dashboard.jsx` — main layout and placeholders
-- `src/components/Sidebar.jsx` — left navigation
-- `src/index.css` — styles to approximate the design
+```bash
+supabase login
+supabase link --project-ref ivavqvktexwwohhpspge
+supabase start
+supabase db push
+```
 
-Next steps:
-- Convert placeholders into interactive charts (e.g., Chart.js or Recharts)
-- Add routing, state management (Zustand/Redux), and API integration
-- Add accessibility and responsive refinements
+## App shell routes
+
+- `/auth/login`, `/auth/forgot`
+- `/dashboard`
+- `/leads`
+- `/opportunities`
+- `/products`
+- `/orders`
+- `/projects`
+- `/calls`
+- `/reports`
+- `/settings` (admin only)
+
+Each route currently renders a typed placeholder view wired into the global layout. Auth state is managed via Supabase + Zustand, ProtectedRoute guards enforce login/roles, and the AppShell provides responsive sidebar/header scaffolding for future modules.
