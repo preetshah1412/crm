@@ -8,9 +8,17 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint \"src/**/*.{ts,tsx}\" --max-warnings=0",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit",
     "test": "vitest",
     "test:watch": "vitest watch",
-    "check:build": "vite build --mode production"
+    "test:coverage": "vitest --coverage",
+    "check:build": "vite build --mode production",
+    "check:env": "node scripts/check_env.js",
+    "seed:local": "node supabase/seeds/seed_demo_data.js",
+    "seed:remote": "SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY node supabase/seeds/seed_demo_data.js",
+    "ci:smoke": "npm run check:build && npm run preview & sleep 5 && curl -f http://localhost:4173/healthz || exit 1",
+    "deploy:preview": "vercel --prod=false"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^16.5.0",

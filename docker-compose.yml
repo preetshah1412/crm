@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # Frontend web application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+      - NODE_ENV=production
+    volumes:
+      # Mount .env if needed (for local dev overrides)
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Supabase Local (requires Supabase CLI)
+  # Uncomment below if you want to run Supabase locally
+  # Note: This is a simplified setup. For full local Supabase, use `supabase start` command
+  #
+  # supabase-db:
+  #   image: supabase/postgres:15.1.0.147
+  #   ports:
+  #     - "54322:5432"
+  #   environment:
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-your-super-secret-password}
+  #     POSTGRES_DB: postgres
+  #   volumes:
+  #     - supabase-db-data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U postgres"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+# volumes:
+#   supabase-db-data:
+
+# To run:
+#   docker-compose up -d
+#
+# To run with local Supabase (if uncommented):
+#   docker-compose up -d supabase-db
+#   # Then run migrations: supabase db push
+#
+# To stop:
+#   docker-compose down
+#
+# To view logs:
+#   docker-compose logs -f web
+

@@ -19,9 +19,10 @@ const navigation: NavigationItem[] = [
   { label: 'Products', path: '/products', roles: ['admin', 'sales'] },
   { label: 'Orders', path: '/orders', roles: ['admin', 'sales'] },
   { label: 'Projects', path: '/projects', roles: ['admin', 'sales'] },
-  { label: 'Calls & Calendar', path: '/calls', roles: ['admin', 'sales'] },
+  { label: 'Calls', path: '/calls', roles: ['admin', 'sales'] },
+  { label: 'Calendar', path: '/calendar', roles: ['admin', 'sales'] },
   { label: 'Reports', path: '/reports', roles: ['admin', 'sales'] },
-  { label: 'Settings', path: '/settings', roles: ['admin'] },
+  { label: 'Settings', path: '/settings/profile', roles: ['admin', 'sales'] },
 ];
 
 interface AppShellProps {

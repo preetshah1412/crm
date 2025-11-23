@@ -16,6 +16,7 @@ import type { Opportunity, OpportunityStage } from '@/types/opportunity';
 import { OPPORTUNITY_STAGES } from '@/types/opportunity';
 import { toast } from '@/utils/toast';
 import { supabase } from '@/api/supabaseClient';
+import ConvertOpportunityButton from '@/components/orders/ConvertOpportunityButton';
 
 const currencyFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -84,21 +85,31 @@ const OpportunityCard = ({ opportunity }: { opportunity: Opportunity }) => {
           {menuOpen && (
             <div
               role="menu"
-              className="absolute right-0 z-10 mt-2 w-40 rounded-lg border border-slate-200 bg-white py-2 text-sm shadow-lg"
+              className="absolute right-0 z-10 mt-2 w-48 rounded-lg border border-slate-200 bg-white py-2 text-sm shadow-lg"
             >
-              {['View', 'Edit', 'Convert to Order'].map((action) => (
-                <button
-                  key={action}
-                  type="button"
-                  className="block w-full px-4 py-2 text-left text-slate-600 hover:bg-slate-50"
-                  onClick={() => {
-                    toast.info({ title: `${action} coming soon`, description: opportunity.title });
-                    closeMenu();
-                  }}
-                >
-                  {action}
-                </button>
-              ))}
+              <button
+                type="button"
+                className="block w-full px-4 py-2 text-left text-slate-600 hover:bg-slate-50"
+                onClick={() => {
+                  toast.info({ title: 'View coming soon', description: opportunity.title });
+                  closeMenu();
+                }}
+              >
+                View
+              </button>
+              <button
+                type="button"
+                className="block w-full px-4 py-2 text-left text-slate-600 hover:bg-slate-50"
+                onClick={() => {
+                  toast.info({ title: 'Edit coming soon', description: opportunity.title });
+                  closeMenu();
+                }}
+              >
+                Edit
+              </button>
+              <div onClick={closeMenu}>
+                <ConvertOpportunityButton opportunity={opportunity} />
+              </div>
             </div>
           )}
         </div>

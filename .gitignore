@@ -3,12 +3,13 @@ dist/
 build/
 .env
 .env.local
+.env.server
+.env.server.local
 .vite/
 .DS_Store
 .vscode/
 npm-debug.log
 yarn-error.log
-pnpm-lock.yaml
-package-lock.json
+pnpm-lock.json
 /.idea/
 *.local
